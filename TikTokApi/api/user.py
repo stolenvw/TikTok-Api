@@ -113,7 +113,7 @@ class User:
         while found < count:
             params = {
                 "secUid": self.sec_uid,
-                "count": min(count, 20),
+                "count": min((count - found), 20),
                 "cursor": cursor,
             }
 
@@ -166,7 +166,7 @@ class User:
         while found < count:
             params = {
                 "secUid": self.sec_uid,
-                "count": 35,
+                "count": min((count - found), 20),
                 "cursor": cursor,
             }
 
@@ -221,7 +221,7 @@ class User:
         while found < count:
             params = {
                 "secUid": self.sec_uid,
-                "count": 35,
+                "count": min((count - found), 20),
                 "cursor": cursor,
             }
 
