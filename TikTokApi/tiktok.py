@@ -74,13 +74,14 @@ class TikTokApi:
     search = Search
     playlist = Playlist
 
-    def __init__(self, logging_level: int = logging.WARN, logger_name: str = None):
+    def __init__(self, logging_level: int = logging.WARN, logger_name: str = None, log_handler: Optional[logging.Handler] = logging.StreamHandler()):
         """
         Create a TikTokApi object.
 
         Args:
             logging_level (int): The logging level you want to use.
             logger_name (str): The name of the logger you want to use.
+            log_handler: Optional[:class:`logging.Handler`]: The log handler to use for the library's logger. If this is ``None`` then the library will not set up anything logging related. If ``None`` is passed, though it is your responsibility to set it up.
         """
         self.sessions = []
         self._session_recovery_enabled = True
@@ -92,7 +93,7 @@ class TikTokApi:
 
         if logger_name is None:
             logger_name = __name__
-        self.__create_logger(logger_name, logging_level)
+        self.__create_logger(logger_name, logging_level, log_handler)
 
         User.parent = self
         Video.parent = self
@@ -106,16 +107,17 @@ class TikTokApi:
         self.browser: Browser = None
         self.playwright: Playwright = None
 
-    def __create_logger(self, name: str, level: int = logging.DEBUG):
+    def __create_logger(self, name: str, level: int, log_handler: Optional[logging.Handler]):
         """Create a logger for the class."""
         self.logger: logging.Logger = logging.getLogger(name)
-        self.logger.setLevel(level)
-        handler = logging.StreamHandler()
-        formatter = logging.Formatter(
-            "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
-        )
-        handler.setFormatter(formatter)
-        self.logger.addHandler(handler)
+        if log_handler is not None:
+            self.logger.setLevel(level)
+            handler = log_handler
+            formatter = logging.Formatter(
+                "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+            )
+            handler.setFormatter(formatter)
+            self.logger.addHandler(handler)
 
     def __del__(self):
         """
