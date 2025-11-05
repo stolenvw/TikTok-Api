@@ -276,7 +276,7 @@ class Video:
         while found < count:
             params = {
                 "aweme_id": self.id,
-                "count": 20,
+                "count": min((count - found), 20),
                 "cursor": cursor,
             }
 
@@ -325,7 +325,7 @@ class Video:
         while found < count:
             params = {
                 "itemID": self.id,
-                "count": 16,
+                "count": min((count - found), 20),
             }
 
             resp = await self.parent.make_request(

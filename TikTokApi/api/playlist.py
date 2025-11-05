@@ -116,7 +116,7 @@ class Playlist:
         while found < count:
             params = {
                 "mixId": id,
-                "count": min(count, 30),
+                "count": min((count - found), 20),
                 "cursor": cursor,
             }
 
