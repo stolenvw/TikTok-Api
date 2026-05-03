@@ -74,7 +74,12 @@ class TikTokApi:
     search = Search
     playlist = Playlist
 
-    def __init__(self, logging_level: int = logging.WARN, logger_name: str = None, log_handler: Optional[logging.Handler] = logging.StreamHandler()):
+    def __init__(
+        self,
+        logging_level: int = logging.WARN,
+        logger_name: str = None,
+        log_handler: Optional[logging.Handler] = logging.StreamHandler(),
+    ):
         """
         Create a TikTokApi object.
 
@@ -107,7 +112,9 @@ class TikTokApi:
         self.browser: Browser = None
         self.playwright: Playwright = None
 
-    def __create_logger(self, name: str, level: int, log_handler: Optional[logging.Handler]):
+    def __create_logger(
+        self, name: str, level: int, log_handler: Optional[logging.Handler]
+    ):
         """Create a logger for the class."""
         self.logger: logging.Logger = logging.getLogger(name)
         if log_handler is not None:
@@ -349,11 +356,24 @@ class TikTokApi:
                 ]
                 await context.add_cookies(formatted_cookies)
 
+            async def _apply_suppression(page):
+                if suppress_resource_load_types is None:
+                    return
+                await page.route(
+                    "**/*",
+                    lambda route, request: (
+                        route.abort()
+                        if request.resource_type in suppress_resource_load_types
+                        else route.continue_()
+                    ),
+                )
+
             if page_factory:
                 page = await page_factory(context)
             else:
                 page = await context.new_page()
                 await stealth_async(page)
+                await _apply_suppression(page)
                 _ = await page.goto(url)
 
             if "tiktok" not in page.url:
@@ -368,15 +388,8 @@ class TikTokApi:
 
             page.once("request", handle_request)
 
-            if suppress_resource_load_types is not None:
-                await page.route(
-                    "**/*",
-                    lambda route, request: (
-                        route.abort()
-                        if request.resource_type in suppress_resource_load_types
-                        else route.continue_()
-                    ),
-                )
+            if page_factory:
+                await _apply_suppression(page)
 
             # Set the navigation timeout
             page.set_default_navigation_timeout(timeout)
