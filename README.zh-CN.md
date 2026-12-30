@@ -26,27 +26,35 @@
         </div>
     </a>
     <br>
+    <a href="https://www.importly.io/?utm_source=tiktok-api&utm_medium=sponsorship&utm_campaign=library-readme&utm_content=zh-cn" target="_blank">
+        <img src="https://raw.githubusercontent.com/davidteather/TikTok-Api/main/imgs/importly.png" width="100" alt="Importly">
+        <b></b>
+        <div>
+         <b>在服务器上被拦截？</b> Importly 通过一个 API，从 TikTok、YouTube 等 1,000+ 个网站下载视频、字幕文本和元数据。免费试用。
+        </div>
+    </a>
+    <br>
     <a href="https://tikhub.io/?utm_source=github&utm_medium=readme&utm_campaign=tiktok_api&ref=github_davidteather_tiktokapi" target="_blank">
         <img src="https://raw.githubusercontent.com/davidteather/TikTok-Api/main/imgs/tikhub.png" width="100" alt="TikHub API">
         <b></b>
         <div>
-         <b>TikHub API</b> 提供 700+ 个端点，覆盖 14+ 个社交平台的数据抓取与分析，<br>包括视频、用户、评论、店铺、商品与趋势等——一站式搞定。
+         <b>TikHub API Marketplace</b> 提供 1,400+ 个 API 端点，覆盖 15+ 个社交平台，<br>包括 TikTok、Instagram、Threads、X、Reddit 等，每 1,000 次请求仅需 1 美元。
         </div>
     </a>
     <br>
-    <a href="https://zernio.com/?utm_source=github&utm_medium=readme&utm_campaign=tiktok_api" target="_blank">
-        <img src="https://raw.githubusercontent.com/davidteather/TikTok-Api/main/imgs/zernio.png" width="100" alt="Zernio">
-        <b></b>
-        <div>
-         <b>Zernio</b> — 跳过 TikTok 的 API 审核流程。通过我们预审核通过的 TikTok 集成发布视频、定时发帖、管理评论并拉取分析数据。还支持另外 13 个平台。
-        </div>
-    </a>
-    <br>
-    <a href="https://www.webshare.io/?referral_code=3x5812idzzzp" target="_blank">
+    <a href="https://go.dteather.com/webshare?src=tiktokapi&placement=readme-cn" target="_blank">
         <img src="https://raw.githubusercontent.com/davidteather/TikTok-Api/main/imgs/webshare.png" width="100" alt="Webshare Proxies">
         <b></b>
         <div>
          <b>高性价比、可靠的代理：</b> 用快速稳定的代理为你的爬虫加速。立即试用 10 个免费数据中心代理！
+        </div>
+    </a>
+    <br>
+    <a href="https://www.rapidproxy.io/?ref=tiktok" target="_blank">
+        <img src="https://raw.githubusercontent.com/davidteather/TikTok-Api/main/imgs/rapidproxy.png" width="100" alt="RapidProxy API">
+        <b></b>
+        <div>
+         <b>RapidProxy</b> 使用快速、可靠的住宅代理，为你的爬虫与自动化赋能。<br>立即获取 9000 万+ 住宅 IP、500MB 免费流量、永不过期的带宽，每 GB 低至 $0.65。
         </div>
     </a>
 </div>
@@ -71,7 +79,7 @@
 
 按照以下步骤开始使用本 API。
 
-注意：如果你想系统学习网页爬虫，请查看我开源免费的课程：[Everything Web Scraping](https://github.com/davidteather/everything-web-scraping)
+注意：如果你想系统学习网页爬虫，请查看我开源免费的课程：[Everything Web Scraping](https://go.dteather.com/everything-web-scraping?src=tiktokapi&placement=readme-cn)
 
 <a name="how-to-support-the-project"></a>
 ### 如何支持本项目
@@ -102,9 +110,8 @@ python -m playwright install
 将本仓库克隆到本地（或只拷贝 Dockerfile，因为它会从 pip 安装 TikTokApi），然后运行以下命令：
 
 ```sh
-docker pull mcr.microsoft.com/playwright:focal
 docker build . -t tiktokapi:latest
-docker run -v TikTokApi --rm tiktokapi:latest python3 your_script.py
+docker run --rm -e ms_token tiktokapi:latest python3 your_script.py
 ```
 
 注意：以上示例假设你的脚本名为 your_script.py，且位于仓库根目录。
@@ -113,7 +120,8 @@ docker run -v TikTokApi --rm tiktokapi:latest python3 your_script.py
 ### 常见问题
 
 - 空响应异常（EmptyResponseException）——表示 TikTok 拦截了请求并检测到你是机器人。这可能来自你的环境设置或库本身
-  - 你可能需要代理才能稳定抓取 TikTok。我做了一节[代理课程](https://github.com/davidteather/everything-web-scraping/tree/main/002-proxies)，讲解住宅代理与数据中心代理的区别等内容
+  - 你可能需要代理才能稳定抓取 TikTok。我做了一节[代理课程](https://go.dteather.com/everything-web-scraping-proxies?src=tiktokapi&placement=readme-cn)，讲解住宅代理与数据中心代理的区别等内容。我个人使用 [Webshare 的住宅代理](https://go.dteather.com/webshare?src=tiktokapi&placement=readme-cn)（联盟链接）效果不错，你也可以先试试他们的免费数据中心 IP 或其他更便宜的服务商
+  - 不确定哪家代理服务商适合你？本库集成了我的 [ProxyProviders](https://go.dteather.com/proxyproviders?src=tiktokapi&placement=readme-cn) 包，只需一行 `create_sessions(proxy_provider=...)` 即可轻松试用并切换不同的代理服务商。用法参见 [examples/proxy_provider_example.py](https://github.com/davidteather/TikTok-Api/blob/main/examples/proxy_provider_example.py)
 
 - “Browser has no attribute …”——请确认已执行 `python3 -m playwright install`。若问题仍在，请参考 [playwright-python](https://github.com/microsoft/playwright-python) 的快速上手指南
 
@@ -143,6 +151,10 @@ async def trending_videos():
 if __name__ == "__main__":
     asyncio.run(trending_videos())
 ```
+
+如需获取更多结果，请增大 `count`。例如，`api.user(username="therock").videos(count=100)` 会逐页请求，直到获取 100 个视频，或 TikTok 表示没有更多内容为止。
+
+大多数人应保持 `cursor` 不变。它是 TikTok 自己用于获取下一页的值，不一定是偏移量，其格式因接口而异，并且可能会变化。
 
 在仓库根目录下，使用 `-m` 方式可直接运行示例脚本：
 

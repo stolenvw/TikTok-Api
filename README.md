@@ -26,23 +26,23 @@ These sponsors have paid to be placed here or are my own affiliate links which I
         </div>
     </a>
     <br>
+    <a href="https://www.importly.io/?utm_source=tiktok-api&utm_medium=sponsorship&utm_campaign=library-readme" target="_blank">
+        <img src="https://raw.githubusercontent.com/davidteather/TikTok-Api/main/imgs/importly.png" width="100" alt="Importly">
+        <b></b>
+        <div>
+         <b>Getting blocked on your server?</b> Importly downloads videos, transcripts and metadata from TikTok, YouTube and 1,000+ other sites through one API. Free to try.
+        </div>
+    </a>
+    <br>
     <a href="https://tikhub.io/?utm_source=github&utm_medium=readme&utm_campaign=tiktok_api&ref=github_davidteather_tiktokapi" target="_blank">
         <img src="https://raw.githubusercontent.com/davidteather/TikTok-Api/main/imgs/tikhub.png" width="100" alt="TikHub API">
         <b></b>
         <div>
-         <b>TikHub API</b> offers 700+ endpoints for fetching and analyzing data from 14+ social media platforms<br>including videos, users, comments, shops, products, and trends — all in one place.
+         <b>TikHub API Marketplace</b> offers 1,400+ API endpoints across 15+ social platforms,<br>including TikTok, Instagram, Threads, X, Reddit, etc., for just $1 per 1,000 requests.
         </div>
     </a>
     <br>
-    <a href="https://zernio.com/?utm_source=github&utm_medium=readme&utm_campaign=tiktok_api" target="_blank">
-        <img src="https://raw.githubusercontent.com/davidteather/TikTok-Api/main/imgs/zernio.png" width="100" alt="Zernio">
-        <b></b>
-        <div>
-         <b>Zernio</b> — Skip TikTok's API review process. Publish videos, schedule posts, manage comments, and pull analytics through our pre-approved TikTok integration. Works with 13 other platforms too.
-        </div>
-    </a>
-    <br>    
-    <a href="https://www.webshare.io/?referral_code=3x5812idzzzp" target="_blank">
+    <a href="https://go.dteather.com/webshare?src=tiktokapi&placement=readme" target="_blank">
         <img src="https://raw.githubusercontent.com/davidteather/TikTok-Api/main/imgs/webshare.png" width="100" alt="Webshare Proxies">
         <b></b>
         <div>
@@ -69,7 +69,7 @@ You can find the full documentation [here](https://davidteather.github.io/TikTok
 
 To get started using this API follow the instructions below.
 
-**Note:** If you want to learn how to web scrape websites check my [free and open-source course for learning everything web scraping](https://github.com/davidteather/everything-web-scraping)
+**Note:** If you want to learn how to web scrape websites check my [free and open-source course for learning everything web scraping](https://go.dteather.com/everything-web-scraping?src=tiktokapi&placement=readme)
 
 ### How to Support The Project
 
@@ -98,9 +98,8 @@ If you want a quick video to listen for [TikTok Live](https://www.youtube.com/wa
 Clone this repository onto a local machine (or just the Dockerfile since it installs TikTokApi from pip) then run the following commands.
 
 ```sh
-docker pull mcr.microsoft.com/playwright:focal
 docker build . -t tiktokapi:latest
-docker run -v TikTokApi --rm tiktokapi:latest python3 your_script.py
+docker run --rm -e ms_token tiktokapi:latest python3 your_script.py
 ```
 
 **Note** this assumes your script is named your_script.py and lives in the root of this directory.
@@ -108,7 +107,8 @@ docker run -v TikTokApi --rm tiktokapi:latest python3 your_script.py
 ### Common Issues
 
 - **EmptyResponseException** - this means TikTok is blocking the request and detects you're a bot. This can be a problem with your setup or the library itself
-- you may need a proxy to successfully scrape TikTok, I've made a [web scraping lesson](https://github.com/davidteather/everything-web-scraping/tree/main/002-proxies) explaining the differences of "tiers" of proxies, I've personally had success with [webshare's residential proxies](https://www.webshare.io/?referral_code=3x5812idzzzp) (affiliate link), but you might have success on their free data center IPs or a cheaper competitor.
+  - you may need a proxy to successfully scrape TikTok, I've made a [web scraping lesson](https://go.dteather.com/everything-web-scraping-proxies?src=tiktokapi&placement=readme) explaining the differences of "tiers" of proxies, I've personally had success with [webshare's residential proxies](https://go.dteather.com/webshare?src=tiktokapi&placement=readme) (affiliate link), but you might have success on their free data center IPs or a cheaper competitor.
+  - not sure which proxy provider will work for you? This library integrates with my [ProxyProviders](https://go.dteather.com/proxyproviders?src=tiktokapi&placement=readme) package, which makes it easy to try out and switch between different proxy providers with a single line via `create_sessions(proxy_provider=...)`. See [examples/proxy_provider_example.py](https://github.com/davidteather/TikTok-Api/blob/main/examples/proxy_provider_example.py) for usage.
 
 - **Browser Has no Attribute** - make sure you ran `python3 -m playwright install`, if your error persists try the [playwright-python](https://github.com/microsoft/playwright-python) quickstart guide and diagnose issues from there.
 
@@ -137,6 +137,10 @@ async def trending_videos():
 if __name__ == "__main__":
     asyncio.run(trending_videos())
 ```
+
+To get more results, raise `count`. For example, `api.user(username="therock").videos(count=100)` requests pages until it has 100 videos or TikTok says there are no more.
+
+Most people should leave `cursor` alone. It is TikTok's own value for the next page, not always an offset. Its format depends on the endpoint and can change.
 
 To directly run the example scripts from the repository root, use the `-m` option on python.
 
